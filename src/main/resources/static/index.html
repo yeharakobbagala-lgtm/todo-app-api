@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A premium, glassmorphic Purple & White Spring Boot To-Do application featuring live due-date countdowns and focus timers.">
+    <title>InfinityTask // Purple Dashboard</title>
+    
+    <!-- Premium Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Project Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Background decorative lavender blur shapes -->
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+
+    <div class="app-container">
+        <!-- HEADER & BRANDING -->
+        <header class="app-header">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <i data-lucide="check-check"></i>
+                </div>
+                <div>
+                    <h1>Infinity<span>Task</span></h1>
+                    <p class="subtitle">Elevated execution & focus timing</p>
+                </div>
+            </div>
+            <button id="open-add-modal-btn" class="btn btn-primary">
+                <i data-lucide="plus"></i> New Task
+            </button>
+        </header>
+
+        <!-- DASHBOARD ANALYTICS PANEL WITH INTEGRATED FOCUS TIMER -->
+        <section class="dashboard-section card">
+            <div class="dashboard-header">
+                <h2>Performance Analytics</h2>
+                <div class="progress-pill">
+                    <span id="completion-percentage">0%</span> Complete
+                </div>
+            </div>
+            
+            <div class="dashboard-body-grid">
+                <!-- Statistics Left Column -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon icon-blue">
+                            <i data-lucide="layers"></i>
+                        </div>
+                        <div class="stat-data">
+                            <span id="stat-total" class="stat-value">0</span>
+                            <span class="stat-label">Total Tasks</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon icon-amber">
+                            <i data-lucide="clock"></i>
+                        </div>
+                        <div class="stat-data">
+                            <span id="stat-pending" class="stat-value">0</span>
+                            <span class="stat-label">Pending</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon icon-emerald">
+                            <i data-lucide="check-circle2"></i>
+                        </div>
+                        <div class="stat-data">
+                            <span id="stat-completed" class="stat-value">0</span>
+                            <span class="stat-label">Completed</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Focus Countdown Timer Right Column -->
+                <div class="focus-timer-card">
+                    <div class="timer-title">
+                        <i data-lucide="timer"></i> Focus Countdown
+                    </div>
+                    <div class="timer-display">
+                        <span id="timer-minutes">25</span>:<span id="timer-seconds">00</span>
+                    </div>
+                    <div class="timer-presets">
+                        <button type="button" class="preset-btn active" data-seconds="1500">25m</button>
+                        <button type="button" class="preset-btn" data-seconds="600">10m</button>
+                        <button type="button" class="preset-btn" data-seconds="300">5m</button>
+                    </div>
+                    <div class="timer-controls">
+                        <button type="button" id="timer-start-btn" class="btn btn-timer btn-primary">
+                            <i data-lucide="play"></i> Start
+                        </button>
+                        <button type="button" id="timer-reset-btn" class="btn btn-timer btn-secondary">
+                            <i data-lucide="rotate-ccw"></i> Reset
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Linear Progress Bar -->
+            <div class="progress-bar-container">
+                <div class="progress-bar-track">
+                    <div id="dashboard-progress-bar" class="progress-bar-fill" style="width: 0%;"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTROLS & FILTER BAR -->
+        <section class="filter-section">
+            <div class="search-box">
+                <i data-lucide="search" class="search-icon"></i>
+                <input type="text" id="task-search-input" placeholder="Search tasks by title or description...">
+            </div>
+            
+            <div class="filter-tabs">
+                <button class="filter-tab active" data-filter="all">All</button>
+                <button class="filter-tab" data-filter="active">Active</button>
+                <button class="filter-tab" data-filter="completed">Completed</button>
+            </div>
+        </section>
+
+        <!-- MAIN TASK LIST CONTAINER -->
+        <main class="tasks-container">
+            <div id="no-tasks-state" class="empty-state hidden">
+                <div class="empty-icon">
+                    <i data-lucide="inbox"></i>
+                </div>
+                <h3>All quiet here!</h3>
+                <p>No tasks found matching your active filter. Create a task to get started!</p>
+            </div>
+
+            <div id="task-list" class="task-list">
+                <!-- Task items will be dynamically injected here by app.js -->
+                <div class="loading-spinner-container">
+                    <div class="spinner"></div>
+                    <p>Loading your dashboard...</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="app-footer">
+            <p>InfinityTask Engine &bull; Powered by Java Spring Boot & H2/MySQL</p>
+            <div class="footer-links">
+                <a href="/h2-console" target="_blank" class="h2-link"><i data-lucide="database"></i> H2 DB Console</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- GLASSMORPHIC MODAL DIALOG (ADD / EDIT TASK) -->
+    <div id="task-modal" class="modal-backdrop hidden">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="modal-title">Create New Task</h3>
+                <button id="close-modal-btn" class="close-btn">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            
+            <form id="task-form">
+                <input type="hidden" id="task-id-field">
+                
+                <div class="form-group">
+                    <label for="task-title-field">Task Title <span class="required">*</span></label>
+                    <input type="text" id="task-title-field" required placeholder="What needs to be done?" maxlength="255">
+                    <span id="title-error" class="validation-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="task-desc-field">Description</label>
+                    <textarea id="task-desc-field" rows="4" placeholder="Add some details about this task (optional)..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="task-due-field">Due Date</label>
+                    <input type="date" id="task-due-field">
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" id="cancel-modal-btn" class="btn btn-secondary">Cancel</button>
+                    <button type="submit" id="save-task-btn" class="btn btn-primary">Save Task</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION CONTAINER -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Application Script -->
+    <script src="js/app.js"></script>
+</body>
+</html>
