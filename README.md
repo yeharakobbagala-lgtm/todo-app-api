@@ -1,4 +1,4 @@
-# InfinityTask // Premium Spring Boot & SPA Task Dashboard
+# InfinityTask
 
 Welcome to **InfinityTask**, a modern, highly responsive Java Spring Boot To-Do application built with a decoupled architecture. 
 
